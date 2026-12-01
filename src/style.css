@@ -67,17 +67,24 @@ body.theme-axen {
     #050f22;
 }
 
-/* Mortgage — NEXA teal on black. */
+/* Mortgage — NEXA teal on black, pushed hard: the teal is in the
+   backdrop wash and in the glass itself, not just the accents. */
 body.theme-nexa {
   --brass: #12b5a5;
   --brass-bright: #3fe0cf;
   --on-accent: #02201b;
   --accent-glow: rgba(18, 181, 165, 0.3);
   --accent-focus: rgba(18, 181, 165, 0.7);
+  --glass-bg: linear-gradient(
+    135deg,
+    rgba(63, 224, 207, 0.16),
+    rgba(18, 181, 165, 0.05) 55%,
+    rgba(63, 224, 207, 0.09)
+  );
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.87)),
+    linear-gradient(180deg, rgba(0, 38, 33, 0.72), rgba(0, 12, 10, 0.88)),
     url("/assets/house-dusk.jpg") center / cover fixed no-repeat,
-    #000000;
+    #00100d;
 }
 
 a {
