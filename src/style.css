@@ -1,0 +1,621 @@
+/* Tatianna Chazova — glassmorphism system.
+   One real photograph behind everything, kept clean and uncluttered,
+   so the frosted glass has something true to blur and stays readable. */
+
+:root {
+  --ink: #f6f1e7;
+  --ink-soft: rgba(246, 241, 231, 0.78);
+  --ink-faint: rgba(246, 241, 231, 0.58);
+  --brass: #d9ac55;
+  --brass-bright: #efc979;
+  --glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.17),
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0.1)
+  );
+  --glass-border: rgba(255, 255, 255, 0.38);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(2, 6, 14, 0.42);
+  --radius: 22px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+  /* The house at dusk, fixed behind every page. A deep, even shade over it
+     keeps the scene calm — no clutter competing with the glass. */
+  background:
+    linear-gradient(180deg, rgba(5, 9, 17, 0.62), rgba(5, 9, 17, 0.78)),
+    url("/assets/house-dusk.jpg") center / cover fixed no-repeat,
+    #0a0f18;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Glass primitives ---------- */
+
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-soft {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11),
+    rgba(255, 255, 255, 0.04)
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 16px 32px rgba(2, 6, 14, 0.32);
+}
+
+/* ---------- Header / navigation ---------- */
+
+.site-header {
+  position: fixed;
+  inset: 18px 0 auto 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.nav-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  max-width: 1180px;
+  width: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  margin-right: auto;
+  padding-right: 10px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: #221806;
+  background: linear-gradient(145deg, var(--brass-bright), var(--brass));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 14px rgba(0, 0, 0, 0.35);
+  flex: none;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 8px 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-links a[aria-current="page"] {
+  color: #221806;
+  background: linear-gradient(145deg, var(--brass-bright), var(--brass));
+  font-weight: 600;
+}
+
+.nav-call {
+  margin-left: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: #221806;
+  background: linear-gradient(145deg, var(--brass-bright), var(--brass));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 18px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.menu-button {
+  display: none;
+  margin-left: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 148px 20px 72px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  line-height: 1.12;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 1.22rem;
+  margin-bottom: 8px;
+}
+
+.lede {
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  max-width: 56ch;
+  margin-top: 16px;
+}
+
+.section {
+  margin-top: 56px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.hero-copy {
+  padding: 44px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 0.97rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  color: #221806;
+  background: linear-gradient(145deg, var(--brass-bright), var(--brass));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.btn-glass {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-photo {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Her photo: the source is a square 1086x1086 image. The frame is square,
+   the fit is cover, so the picture is never stretched. */
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  flex: none;
+  align-self: flex-start;
+}
+
+.hero-photo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 6px 4px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.stars {
+  color: var(--brass-bright);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* ---------- Cards & grids ---------- */
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+  padding: 28px 26px;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+a.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.card p {
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+}
+
+.card .card-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--brass-bright);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.card-icon {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.panel {
+  padding: 36px 38px;
+}
+
+.panel p {
+  color: var(--ink-soft);
+  max-width: 68ch;
+}
+
+.panel p + p {
+  margin-top: 12px;
+}
+
+.list {
+  list-style: none;
+  margin-top: 14px;
+}
+
+.list li {
+  padding: 10px 0 10px 26px;
+  position: relative;
+  color: var(--ink-soft);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.list li:last-child {
+  border-bottom: none;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 19px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 0 3px rgba(217, 172, 85, 0.22);
+}
+
+.list strong {
+  color: var(--ink);
+}
+
+/* ---------- Reviews ---------- */
+
+.review-card {
+  padding: 26px;
+}
+
+.review-card blockquote {
+  color: var(--ink);
+  font-size: 1rem;
+  margin: 10px 0 14px;
+}
+
+.review-meta {
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+}
+
+/* ---------- Contact blocks & form ---------- */
+
+.contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+}
+
+.contact-line a {
+  color: var(--brass-bright);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.compliance {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+form.glass-form {
+  padding: 32px;
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  display: grid;
+  gap: 6px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: rgba(6, 10, 18, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  padding: 11px 14px;
+  width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(246, 241, 231, 0.4);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(217, 172, 85, 0.65);
+  outline-offset: 1px;
+}
+
+select option {
+  color: #141414;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 42px;
+}
+
+.footer-inner {
+  padding: 28px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  justify-content: space-between;
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+}
+
+.footer-inner strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+/* ---------- Reveal ---------- */
+
+/* Content is visible by default. Only when JS is running (html.js,
+   set by main.ts before first paint of the body content) do reveal
+   elements start hidden and animate in — no JS, no invisible content. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 980px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-photo {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 124px;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    border-radius: 22px;
+    background: linear-gradient(150deg, rgba(16, 22, 34, 0.88), rgba(16, 22, 34, 0.78));
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 24px 48px rgba(2, 6, 14, 0.5);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 11px 14px;
+  }
+  .nav-bar {
+    position: relative;
+  }
+  .menu-button {
+    display: block;
+  }
+  .nav-call {
+    display: none;
+  }
+  .grid-2,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy,
+  .panel {
+    padding: 30px 24px;
+  }
+  form.glass-form {
+    padding: 24px;
+  }
+}
